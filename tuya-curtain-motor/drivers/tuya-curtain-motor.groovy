@@ -84,7 +84,7 @@ import groovy.transform.Field
 @Field static final int QUERY_WAIT_SEC    = 5    // wait for the answer to a watchdog query
 @Field static final int OFFLINE_AFTER_HRS = 3    // Tuya motors ask for time sync about hourly
 
-@Field static final Map<String, Integer> LIMIT_DP = [upper: DP_LIMIT_UPPER, middle: DP_LIMIT_MIDDLE, lower: DP_LIMIT_LOWER]
+@Field static final Map<String, Integer> LIMIT_DP = [upper: 103, middle: 104, lower: 105]  // DP_LIMIT_* (literal: Hubitat cannot reference another @Field here)
 
 metadata {
     definition(name: "Tuya Zigbee Curtain Motor", namespace: "kwon2288", author: "kwon2288",
@@ -636,7 +636,7 @@ private int currentPosition() {
     return (p != null) ? (p as BigDecimal).intValue() : 50
 }
 
-private static String shadeFor(int pos) {
+private String shadeFor(int pos) {
     if (pos <= CLOSED_MAX) return "closed"
     if (pos >= OPEN_MIN) return "open"
     return "partially open"
