@@ -43,13 +43,22 @@
  *
  *  Licensed under the Apache License, Version 2.0
  *
+ *  Version: 1.1.0
+ *    - FIX: switching an existing device to this driver did not run updated(), so the health
+ *      check and the debug-log auto-off were never scheduled. Now initialised on the first report
+ *    - CHG: a position report with no command of ours (remote/buttons) is the final position.
+ *      These motors report a remote move once on arrival, so it is no longer shown as "closing"
+ *    - NEW: after remote activity the position is re-read at +20 s and +60 s, because a second
+ *      remote press can go unreported
+ *    - NEW: periodic position check on the motor's ~3 min check-in (default every 10 min)
+ *    - FIX: the motor's periodic Basic-cluster check-in was counted as a ping answer
  *  Version: 1.0.0
  *    - Initial release
  */
 
 import groovy.transform.Field
 
-@Field static final String VERSION = "1.0.0"
+@Field static final String VERSION = "1.1.0"
 
 @Field static final int CLUSTER_TUYA = 0xEF00
 @Field static final int TUYA_SET_DATA   = 0x00
@@ -83,6 +92,7 @@ import groovy.transform.Field
 @Field static final int QUERY_WINDOW_MS   = 4000 // DP2 inside a query answer is never a position
 @Field static final int QUERY_WAIT_SEC    = 5    // wait for the answer to a watchdog query
 @Field static final int OFFLINE_AFTER_HRS = 3    // Tuya motors ask for time sync about hourly
+@Field static final List<Integer> FOLLOW_UP_DELAYS_SEC = [20, 60]  // re-reads after remote activity
 
 @Field static final Map<String, Integer> LIMIT_DP = [upper: 103, middle: 104, lower: 105]  // DP_LIMIT_* (literal: Hubitat cannot reference another @Field here)
 
@@ -132,6 +142,9 @@ metadata {
               description: "이 시간 동안 위치 보고가 없으면 모터에 실제 위치를 물어봅니다.", defaultValue: 20
         input name: "retryCount", type: "number", title: "명령 재전송 횟수 (0~3)",
               description: "모터가 명령에 응답하지 않을 때 다시 보내는 횟수", defaultValue: 2
+        input name: "pollMinutes", type: "enum", title: "주기적 위치 확인",
+              options: ["0": "끔", "5": "5분", "10": "10분 (권장)", "30": "30분"], defaultValue: "10",
+              description: "리모컨으로 움직여도 모터가 보고하지 않는 경우를 잡아냅니다."
         input name: "txtEnable", type: "bool", title: "설명 로그 (info)", defaultValue: true
         input name: "logEnable", type: "bool", title: "디버그 로그 (30분 후 자동 꺼짐)", defaultValue: false
     }
@@ -154,6 +167,7 @@ def updated() {
     if (logEnable) runIn(1800, "logsOff")
     initState()
     scheduleHealthCheck()
+    state.driverVersion = VERSION
 
     List<String> cmds = []
     int dir = reverseDirection ? 1 : 0
@@ -172,6 +186,7 @@ def configure() {
     if (settings.dp2Mode == null) device.updateSetting("dp2Mode", [value: "auto", type: "enum"])
     if (settings.moveTimeoutSec == null) device.updateSetting("moveTimeoutSec", [value: 20, type: "number"])
     if (settings.retryCount == null) device.updateSetting("retryCount", [value: 2, type: "number"])
+    if (settings.pollMinutes == null) device.updateSetting("pollMinutes", [value: "10", type: "enum"])
     if (settings.txtEnable == null) device.updateSetting("txtEnable", [value: "true", type: "bool"])
 
     initState()
@@ -189,6 +204,16 @@ def configure() {
 def logsOff() {
     log.warn "${device.displayName} debug logging disabled"
     device.updateSetting("logEnable", [value: "false", type: "bool"])
+}
+
+// Changing a device's Type does not call installed()/updated(); catch up on the first report
+private void ensureInitialized() {
+    if (state.driverVersion == VERSION) return
+    state.driverVersion = VERSION
+    log.info "${device.displayName} driver v${VERSION} initialised"
+    initState()
+    scheduleHealthCheck()
+    if (logEnable) runIn(1800, "logsOff")
 }
 
 private void initState() {
@@ -309,7 +334,7 @@ private void restartWatchdog() {
 
 // No position report for moveTimeoutSec: ask the motor where it is
 def watchdogFired() {
-    if (!state.cmdActive && !state.moving) return
+    if (!state.cmdActive) return
     if (!state.watchdogQueried) {
         state.watchdogQueried = true
         logDebug "watchdog: no position report, querying motor"
@@ -322,20 +347,16 @@ def watchdogFired() {
 
 // Still nothing after the query: settle on the last known position, and say so
 def watchdogFinal() {
-    if (!state.cmdActive && !state.moving) return
+    if (!state.cmdActive) return
     int pos = currentPosition()
-    if (state.cmdActive) {
-        log.warn "${device.displayName} no position report from the motor; keeping last known position ${pos}%"
-    } else {
-        logDebug "movement from the remote/buttons settled at ${pos}%"
-    }
+    log.warn "${device.displayName} no position report from the motor; keeping last known position ${pos}%"
     finishMove(pos)
 }
 
 private void finishMove(int pos) {
     boolean wasActive = state.cmdActive
     state.cmdActive = false
-    state.moving = false
+    state.remove("moving")
     state.watchdogQueried = false
     unschedule("watchdogFired")
     unschedule("watchdogFinal")
@@ -353,6 +374,7 @@ private void finishMove(int pos) {
 private void handlePosition(int pos, String source) {
     int last = currentPosition()
     state.watchdogQueried = false
+    state.lastPosAt = now()
     sendEvent(name: "lastReport", value: "${source} ${pos}% @ ${new Date().format('HH:mm:ss', location.timeZone)}")
 
     if (state.cmdActive) {
@@ -375,15 +397,49 @@ private void handlePosition(int pos, String source) {
         return
     }
 
-    // No command of ours in progress: movement from the remote/buttons, or a query answer
+    // No command of ours in progress: a query answer, or movement from the remote/buttons.
+    // These motors report a remote move once, on arrival (or not at all), so the report is
+    // taken as the final position.
     emitPosition(pos)
-    if (inQueryWindow() || pos == last) {
-        finishMove(pos)
-    } else {
-        state.moving = true
-        String shade = pos > last ? "opening" : "closing"
-        if (device.currentValue("windowShade") != shade) sendEvent(name: "windowShade", value: shade)
-        restartWatchdog()
+    finishMove(pos)
+    if (!inQueryWindow() && pos != last) {
+        logInfo "moved by remote/buttons to ${pos}%"
+        // The remote may be pressed again without any report (seen: remote open after a
+        // remote close sent nothing). Check back a couple of times.
+        startFollowUps()
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Catching remote moves the motor does not report                    */
+/* ------------------------------------------------------------------ */
+
+private void startFollowUps() {
+    state.followUpsLeft = FOLLOW_UP_DELAYS_SEC.size()
+    runIn(FOLLOW_UP_DELAYS_SEC[0], "followUpQuery", [overwrite: true])
+}
+
+def followUpQuery() {
+    int left = ((state.followUpsLeft ?: 0) as int) - 1
+    state.followUpsLeft = Math.max(0, left)
+    if (state.cmdActive) return   // a command in progress has its own watchdog
+    logDebug "follow-up position query after remote activity"
+    refresh()
+    if (left > 0) {
+        int idx = FOLLOW_UP_DELAYS_SEC.size() - left
+        runIn(FOLLOW_UP_DELAYS_SEC[idx] - FOLLOW_UP_DELAYS_SEC[idx - 1], "followUpQuery", [overwrite: true])
+    }
+}
+
+// Called on the motor's periodic check-in: re-read the position if it is older than the poll interval
+private void maybePoll() {
+    int mins = ((pollMinutes ?: "10") as String).toInteger()
+    if (mins <= 0 || state.cmdActive) return
+    long last = (state.lastPosAt ?: 0L) as long
+    if (now() - last >= mins * 60000L) {
+        logDebug "periodic position check (${mins} min)"
+        state.lastPosAt = now()   // do not re-query on every check-in if the motor stays silent
+        refresh()
     }
 }
 
@@ -438,6 +494,7 @@ private void ackReceived() {
 def parse(String description) {
     logDebug "parse: ${description}"
     markOnline()
+    ensureInitialized()
 
     Map descMap
     try {
@@ -451,7 +508,11 @@ def parse(String description) {
     if (descMap.clusterInt == CLUSTER_TUYA) {
         parseTuyaCommand(descMap)
     } else if (descMap.clusterInt == 0x0000) {
-        if (descMap.attrInt == 0x0001 && state.pingSentAt != null) {
+        // "01" = read response (our ping); "0A" = the motor's periodic check-in report
+        if (descMap.attrInt == 0x0001 && descMap.command == "0A") {
+            logDebug "check-in"
+            maybePoll()
+        } else if (descMap.attrInt == 0x0001 && state.pingSentAt != null) {
             long rtt = now() - (state.pingSentAt as long)
             state.remove("pingSentAt")
             unschedule("pingTimeout")

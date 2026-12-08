@@ -25,7 +25,8 @@ When the motor stops sending position reports, the generic driver times out and 
 | Several DPs in one frame | Reads the first DP only | Processes all of them; when DP3 is present, DP2 is the target |
 | Target value reported right after a command | Taken as arrival at once | On a long move, a target value within 2 s is not arrival; a later report confirms it |
 | Configure button | Resets every preference to its default | Fills in missing preferences only, keeps yours |
-| Moved by remote or buttons | Partly reflected | Shows opening/closing from the position change, settles when it stops |
+| Moved by remote or buttons | Partly reflected | The single report the motor sends on arrival is taken as the final state; the position is re-read after 20 s and 60 s in case the remote was pressed again without a report |
+| Movement the motor never reports | Unknown | Periodic position check on the motor's ~3 min check-in (every 10 min by default) |
 
 The DP map comes from `TS0601_cover_8` in Zigbee2MQTT (zigbee-herdsman-converters). In this family both DP2 and DP3 carry the current position, and the value is inverted (raw 0 = fully open).
 
@@ -49,7 +50,7 @@ tuya-curtain-motor/
 3. Click **Configure** once. Existing preferences are kept and the motor is asked for its state.
 4. Open and close it and check that `position` and `windowShade` follow. If open/closed look swapped, change **Invert position**; if the motor turns the wrong way, change **Reverse motor direction**.
 
-When switching from `ZemiSmart Zigbee Blind`, the `invertPosition` preference carries over because it has the same name.
+When switching from `ZemiSmart Zigbee Blind`, the `invertPosition` preference carries over because it has the same name. Even if you only change the Type without saving preferences, the driver initialises itself on the motor's first report (health check and debug-log auto-off).
 
 ## Preferences
 
@@ -62,6 +63,7 @@ The preference titles in the driver are in Korean.
 | DP2 handling (DP2 처리 방식) | auto | auto / always current position / always target (old driver behaviour) |
 | Position report wait (위치 보고 대기 시간) | 20 s | With no report for this long, the motor is asked for its position (5–120 s). |
 | Command retries (명령 재전송 횟수) | 2 | How many times an unanswered command is re-sent (0–3) |
+| Periodic position check (주기적 위치 확인) | 10 min | off / 5 / 10 / 30 min. Re-reads the position when the last report is older than this. |
 | Description / debug logging | on / off | Debug logging turns itself off after 30 minutes. |
 
 ## Commands
