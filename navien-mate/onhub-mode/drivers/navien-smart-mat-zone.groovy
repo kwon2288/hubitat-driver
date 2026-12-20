@@ -9,6 +9,8 @@
  *                                          5=63%  6=75%  7=88%  8=100%
  *   끄기 / 0%   = 운전 대기(0단계)
  *   켜기        = 마지막으로 쓰던 단계(없으면 3단계)
+ *   꺼진 동안에도 슬라이더 값은 마지막 단계의 %로 유지한다 (0%로 내리지 않음 —
+ *   홈 앱이 켤 때 100%를 같이 보내는 걸 막기 위해)
  *
  * 슬라이더로 보낸 값은 가장 가까운 단계로 맞춘다 (1% 이상이면 최소 1단계,
  * 예: 60% → 5단계 = 63%). 실제 제어는 전부 부모 드라이버로 위임한다
@@ -103,7 +105,9 @@ def applyLevel(lvl, power = true) {
     sendEvent(name: "heatLevel", value: level)
     sendEvent(name: "heatLevelLabel", value: level == 0 ? "운전 대기" : "${level}단계")
     sendEvent(name: "switch", value: (level > 0 && power != false) ? "on" : "off")
-    sendEvent(name: "level", value: levelToPercent(level), unit: "%")
+    // 꺼져 있어도 level 은 마지막 단계의 %로 남긴다. 0% 로 두면 홈 앱이 "켜기"를
+    // 누를 때 밝기를 100%로 같이 보내 버려서 매트가 8단계(최고)로 켜진다.
+    sendEvent(name: "level", value: levelToPercent(level > 0 ? level : lastLevel()), unit: "%")
 }
 
 // ── 명령 (HomeKit/대시보드/룰이 호출) ──────────────────────────────────────
