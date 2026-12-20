@@ -100,7 +100,13 @@ private int lastLevel() {
 def applyLevel(lvl, power = true) {
     cleanupOldAttributes()
     int level = (lvl ?: 0) as int
-    if (level > 0) state.lastLevel = level
+    // 이전 버전 버그(켤 때 100%)로 쌓인 "마지막 단계 8" 을 한 번만 기본값으로 되돌린다.
+    if (!state.lastLevelReset) {
+        state.lastLevel = DEFAULT_LEVEL
+        state.lastLevelReset = true
+    }
+    // 매트 전체가 꺼져 있을 때 보고된 단계는 직전 값이 남은 것일 뿐이라 "마지막 단계"로 치지 않는다.
+    if (level > 0 && power != false) state.lastLevel = level
 
     sendEvent(name: "heatLevel", value: level)
     sendEvent(name: "heatLevelLabel", value: level == 0 ? "운전 대기" : "${level}단계")
