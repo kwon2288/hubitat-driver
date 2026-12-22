@@ -7,15 +7,9 @@ air quality monitor, polling its **local** API (no cloud dependency)
 for temperature, humidity, CO2, VOC, PM2.5, lux, and noise readings,
 plus a locally-calculated EPA AQI.
 
-> **Note on canonical location:** this driver's `importUrl` (used by
-> Hubitat's built-in driver updater) points at the original
-> [`kwon2288/Hubitat-AwAir`](https://github.com/kwon2288/Hubitat-AwAir)
-> repository, which is also what's registered with [Hubitat Package
-> Manager](https://hubitatpackagemanager.hubitatcommunity.com/). That
-> repo remains the source of truth for installs/updates. This copy
-> lives here purely to keep all of my Hubitat drivers browsable in one
-> place — if you're installing via HPM or the `importUrl`, you're
-> already getting it from the right place.
+> **Note:** the HPM package is served from this repository. The driver's
+> `importUrl` still points at the original
+> [`kwon2288/Hubitat-AwAir`](https://github.com/kwon2288/Hubitat-AwAir) repository.
 
 ## Capabilities
 
@@ -41,8 +35,9 @@ plus a locally-calculated EPA AQI.
 
 ## Installation
 
-Preferred: install via [Hubitat Package Manager](https://hubitatpackagemanager.hubitatcommunity.com/)
-using the `Hubitat-AwAir` package.
+Preferred: install via [Hubitat Package Manager](https://hubitatpackagemanager.hubitatcommunity.com/) (HPM):
+**Install** → **Search by Keywords** → `Awair` → **Awair Omni Local**. If you already installed the driver
+manually, link it with **Package Manager Settings** → **Match Up**.
 
 Manual: Hubitat admin UI → **Drivers Code** → **New Driver** → paste
 [`drivers/Awair_Onmi_Local.groovy`](drivers/Awair_Onmi_Local.groovy) → Save.

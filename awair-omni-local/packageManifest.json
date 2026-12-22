@@ -1,0 +1,18 @@
+{
+  "packageName": "Awair Omni Local",
+  "author": "kwon2288",
+  "version": "1.1.0",
+  "dateReleased": "2026-12-22",
+  "releaseNotes": "1.1.0 - Awair R2 support, more reliable polling, IP cleanup and clearer error logs\n1.0 - first release",
+  "documentationLink": "https://github.com/kwon2288/hubitat-driver/tree/main/awair-omni-local",
+  "drivers": [
+    {
+      "id": "895a5870-e53e-4b77-822f-df91338fa0b5",
+      "name": "Awair Omni Local",
+      "namespace": "awair",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/awair-omni-local/drivers/Awair_Onmi_Local.groovy",
+      "required": true
+    }
+  ],
+  "minimumHEVersion": "2.3.0"
+}

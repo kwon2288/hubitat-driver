@@ -3,6 +3,18 @@
   "gitHubUrl": "https://github.com/kwon2288",
   "packages": [
     {
+      "id": "f8812cdc-e3e1-402c-b8a7-1a9403570ed0",
+      "name": "Awair Omni Local",
+      "category": "Integrations",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/awair-omni-local/packageManifest.json",
+      "description": "Local LAN polling of Awair Omni and Awair R2 air quality monitors (temperature, humidity, CO2, VOC, PM2.5).",
+      "tags": [
+        "LAN",
+        "Monitoring",
+        "Temperature & Humidity"
+      ]
+    },
+    {
       "id": "3e426ee4-4d7c-5fdc-b842-9045cb3ddb84",
       "name": "Homey Bridge",
       "category": "Integrations",

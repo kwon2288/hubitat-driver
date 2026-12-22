@@ -10,7 +10,7 @@ Hubitat Elevation용 커스텀 드라이버 모음입니다. 프로젝트별로 
 
 | 프로젝트 | 설명 |
 |---|---|
-| [`awair-omni-local/`](awair-omni-local/README.md) | Awair Omni 공기질 모니터의 로컬 API를 폴링해 온도, 습도, CO2, VOC, PM2.5, 조도, 소음, 그리고 로컬에서 계산한 EPA AQI를 가져옵니다. 정식 저장소/HPM 패키지는 `Hubitat-AwAir`이며, 여기 있는 사본은 둘러보기 편의용으로만 유지합니다. |
+| [`awair-omni-local/`](awair-omni-local/README.md) | Awair Omni 공기질 모니터의 로컬 API를 폴링해 온도, 습도, CO2, VOC, PM2.5, 조도, 소음, 그리고 로컬에서 계산한 EPA AQI를 가져옵니다. Awair R2도 지원합니다. |
 | [`homey-bridge/`](homey-bridge/README.md) | Homey Pro 기기를 로컬 REST API(`/api/manager/devices/device/...`)로 Hubitat에 연동합니다. 순수 on/off 기기는 전용 드라이버(`homey-switch-driver`), 밝기/색상 조절 기기는 전용 드라이버(`homey-dimmer-driver`), 라디오·스피커류는 표준 MusicPlayer 캡퍼빌리티 기반 전용 드라이버(`homey-onair-radio-driver`), 나머지 센서/버튼/커튼류는 범용 드라이버(`homey-generic-device-driver`)로 매핑합니다. 업데이트 방식은 폴링 / 폴링+웹훅(Homey Flow 연동) / 웹훅만 중에서 선택할 수 있습니다. |
 | [`lg-thinq/`](lg-thinq/README.md) | LG 공식 ThinQ Connect API(PAT 인증) 기반 통합. 세탁기·건조기·식기세척기 등 기본 지원 기기 외에 공기청정기, 에어컨(시스템형/벽걸이 전용), 스타일러, 제습기, 미니워시, 정수기(모니터링 전용) 드라이버를 추가·수정하여 포함합니다. [jonozzz/hubitat-thinqconnect](https://github.com/jonozzz/hubitat-thinqconnect) 프레임워크 기반. |
 | [`lotto645/`](lotto645/README.md) | 동행복권 로또 6/45 당첨번호를 매주 토요일 추첨 직후 자동으로 가져옵니다. 개편된 동행복권 당첨결과 페이지가 사용하는 조회 엔드포인트를 호출하며(구 `common.do` API는 현재 리다이렉트로 막혀 동작하지 않습니다), 등록해 둔 내 번호와 대조해 1~5등/낙첨까지 판정합니다. |
@@ -39,7 +39,7 @@ Hubitat Elevation용 커스텀 드라이버 모음입니다. 프로젝트별로 
 
 이미 수동으로 설치한 드라이버는 **Package Manager Settings → Match Up**으로 연결하면
 이후 업데이트를 받을 수 있습니다. `lg-thinq/`, `replica-s-pillow/`은 HPM 패키지로
-제공하지 않으며, `withings/`는 원본과 이름이 겹쳐 목록에서 빼고 URL 설치만 지원합니다([README](withings/README.md) 참고). `navien-mate/`의 브리지 방식도 목록에서 빼고, 필요하면 **Install → From a URL**에 `https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/navien-mate/bridge-mode/packageManifest.json`를 넣어 설치합니다. `awair-omni-local/`은 `Hubitat-AwAir` 패키지로 설치하세요.
+제공하지 않으며, `withings/`는 원본과 이름이 겹쳐 목록에서 빼고 URL 설치만 지원합니다([README](withings/README.md) 참고). `navien-mate/`의 브리지 방식도 목록에서 빼고, 필요하면 **Install → From a URL**에 `https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/navien-mate/bridge-mode/packageManifest.json`를 넣어 설치합니다.
 
 ## 저장소 구조
 

@@ -4,11 +4,8 @@
 
 [Awair Omni](https://www.getawair.com/products/omni) 공기질 측정기용 Hubitat 드라이버입니다. 클라우드 없이 기기의 **로컬 API**를 폴링해서 온도, 습도, CO2, VOC, PM2.5, 조도, 소음 값을 가져오고, 로컬에서 계산한 EPA AQI도 함께 제공합니다. 조도·소음 센서가 없는 Awair R2도 사용할 수 있습니다. R2는 해당 값만 건너뜁니다.
 
-> **정식 저장소 안내:** 이 드라이버의 `importUrl`(Hubitat 내장 드라이버 업데이터가 사용)은 원래 저장소인
-> [`kwon2288/Hubitat-AwAir`](https://github.com/kwon2288/Hubitat-AwAir)를 가리키며,
-> [Hubitat Package Manager](https://hubitatpackagemanager.hubitatcommunity.com/)(HPM)에도 그 저장소가 등록되어 있습니다.
-> 설치와 업데이트의 기준은 그 저장소이고, 여기 있는 사본은 제 Hubitat 드라이버를 한곳에서 둘러볼 수 있도록 두는 것뿐입니다.
-> HPM이나 `importUrl`로 설치하신다면 이미 올바른 곳에서 받고 계신 겁니다.
+> **참고:** HPM 패키지는 이 저장소에서 제공합니다. 다만 드라이버의 `importUrl`은 아직 원래 저장소인
+> [`kwon2288/Hubitat-AwAir`](https://github.com/kwon2288/Hubitat-AwAir)를 가리킵니다.
 
 ## 캡퍼빌리티
 
@@ -42,7 +39,7 @@
 
 ## 설치
 
-권장: [Hubitat Package Manager](https://hubitatpackagemanager.hubitatcommunity.com/)에서 `Hubitat-AwAir` 패키지로 설치합니다.
+권장: [Hubitat Package Manager](https://hubitatpackagemanager.hubitatcommunity.com/)(HPM) → **Install** → **Search by Keywords**에서 `Awair` 검색 → **Awair Omni Local** 선택. 이미 수동으로 설치했다면 HPM → **Package Manager Settings** → **Match Up**으로 연결하세요.
 
 수동: Hubitat 관리 화면 → **Drivers Code** → **New Driver** → [`drivers/Awair_Onmi_Local.groovy`](drivers/Awair_Onmi_Local.groovy) 내용을 붙여넣고 → Save.
 

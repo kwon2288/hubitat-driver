@@ -10,7 +10,7 @@ project folder is self-contained with its own README, driver code, and
 
 | Project | Description |
 |---|---|
-| [`awair-omni-local/`](awair-omni-local/README.md) | Polls an Awair Omni air quality monitor's local API for temperature, humidity, CO2, VOC, PM2.5, lux, noise, and a locally-calculated EPA AQI. Canonical repo/HPM package remains `Hubitat-AwAir`; this copy is kept here for browsing convenience only. |
+| [`awair-omni-local/`](awair-omni-local/README.md) | Polls an Awair Omni air quality monitor's local API for temperature, humidity, CO2, VOC, PM2.5, lux, noise, and a locally-calculated EPA AQI. Also supports the Awair R2. |
 | [`homey-bridge/`](homey-bridge/README.md) | Bridges Homey Pro devices into Hubitat via Homey's local REST API (`/api/manager/devices/device/...`). Plain on/off devices get a dedicated driver (`homey-switch-driver`), dimming/color devices get a dedicated driver (`homey-dimmer-driver`), radio/speaker-type devices get a dedicated driver on the standard MusicPlayer capability (`homey-onair-radio-driver`), and remaining sensors/buttons/window coverings use a generic driver (`homey-generic-device-driver`). Update mode is configurable: polling / polling+webhook (Homey Flow) / webhook only. |
 | [`lg-thinq/`](lg-thinq/README.md) | Integration built on LG's official ThinQ Connect API (PAT authentication). Beyond the framework's stock support (washer, dryer, dishwasher, etc.), this includes added/modified drivers for air purifier, air conditioner (system-type and a dedicated wall-mount variant), styler, dehumidifier, mini washer, and water purifier (monitoring-only). Built on the [jonozzz/hubitat-thinqconnect](https://github.com/jonozzz/hubitat-thinqconnect) framework. |
 | [`lotto645/`](lotto645/README.md) | Fetches the Korean Lotto 6/45 winning numbers automatically right after each Saturday draw. Calls the query endpoint behind Dongheung Lottery's redesigned results page (the legacy `common.do` API now just redirects and no longer works), and checks your registered numbers against the draw to report 1st–5th place or no win. |
@@ -40,7 +40,7 @@ Repository file: `https://raw.githubusercontent.com/kwon2288/hubitat-driver/main
 
 Drivers you already installed by hand can be linked with **Package Manager Settings →
 Match Up** so they receive updates. `lg-thinq/` and `replica-s-pillow/` are not offered
-as HPM packages; `withings/` is left out of the listing because it shares names with the original and installs by URL only (see its [README](withings/README.en.md)); the `navien-mate/` bridge mode is also left out and installs via **Install → From a URL** with `https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/navien-mate/bridge-mode/packageManifest.json`; install `awair-omni-local/` through the `Hubitat-AwAir` package.
+as HPM packages; `withings/` is left out of the listing because it shares names with the original and installs by URL only (see its [README](withings/README.en.md)); the `navien-mate/` bridge mode is also left out and installs via **Install → From a URL** with `https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/navien-mate/bridge-mode/packageManifest.json`.
 
 ## Repository structure
 
