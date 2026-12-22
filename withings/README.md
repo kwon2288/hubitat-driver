@@ -54,8 +54,11 @@ withings/
 추가)를 따르되, `Withings User`만 이 폴더의 파일을 사용하세요.
 
 > HPM으로 원본 패키지를 설치했다면 HPM의 업데이트/Repair가 이 수정을 원본으로
-> 덮어쓸 수 있습니다. 이 저장소의 `Withings (Hubitat 2.5.x fix)` 패키지를 HPM으로
-> 설치하면 이 수정본으로 업데이트됩니다. 원본 패키지와 이 패키지 중 하나만 설치하세요.
+> 덮어쓸 수 있습니다. 이 수정본은 원본과 앱·드라이버 이름이 같아 HPM 공개 목록에는
+> 올리지 않았습니다. HPM으로 받으려면 **Install → From a URL**에 아래 매니페스트 주소를
+> 넣으세요. 원본 패키지와 이 패키지 중 하나만 설치하세요.
+>
+> `https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/withings/packageManifest.json`
 
 ## 라이선스
 

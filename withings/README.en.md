@@ -55,8 +55,11 @@ For a fresh install, follow the upstream README (register a Withings developer a
 install the parent app → add users), using this folder's `Withings User` file.
 
 > If you installed the original through HPM, an HPM update or Repair may overwrite this
-> fix with the upstream version. Installing this repo's `Withings (Hubitat 2.5.x fix)`
-> package through HPM keeps you on the patched version. Install only one of the two packages.
+> fix with the upstream version. Because this fix shares app and driver names with the
+> original, it is not listed in this repo's HPM repository. To install it with HPM, use
+> **Install → From a URL** with the manifest below. Install only one of the two packages.
+>
+> `https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/withings/packageManifest.json`
 
 ## License
 
