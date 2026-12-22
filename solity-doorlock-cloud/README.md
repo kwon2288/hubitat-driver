@@ -22,15 +22,15 @@
 
 ## 설치
 
-1. Hubitat 웹 UI → **Drivers Code** → **New Driver**
-2. [`drivers/solity-doorlock-cloud.groovy`](drivers/solity-doorlock-cloud.groovy) 내용을 붙여넣고 **Save**
+1. 드라이버 설치 — [Hubitat Package Manager](https://hubitatpackagemanager.hubitatcommunity.com/)(HPM) → **Install** → **Search by Keywords**에서 `Solity` 검색 → **Solity Doorlock (Cloud)** 선택 → **Next**. 이후 업데이트도 HPM의 **Update**로 받습니다. 이미 수동으로 설치했다면 HPM → **Package Manager Settings** → **Match Up**으로 연결하세요.
+2. (HPM을 쓰지 않을 때) Hubitat 웹 UI → **Drivers Code** → **New Driver** → [`drivers/solity-doorlock-cloud.groovy`](drivers/solity-doorlock-cloud.groovy) 내용을 붙여넣고 **Save**
    (또는 **Import** 버튼에 이 저장소의 raw 파일 URL 입력)
 3. **Devices** → **Add Device** → **Virtual** → Type에서 `Solity Doorlock (Cloud)` 선택 후 생성
 4. 기기 페이지 **Preferences**에 이메일과 비밀번호를 입력하고 **Save Preferences**
 
 저장하면 자동으로 로그인하고, 계정의 첫 번째 도어락을 찾아 폴링을 시작합니다. 첫 로그 조회에서는 이벤트를 내지 않고 기준점만 잡은 뒤 최근 출입 내역을 채웁니다.
 
-**v1.1에서 업데이트**: 드라이버 코드를 교체한 뒤 기기 페이지에서 **Save Preferences**를 한 번 눌러 주세요. 없어진 "열림 후 자동 잠김 복귀" 설정과 예전 상태값이 정리됩니다.
+**v1.1에서 업데이트**: 드라이버 코드를 교체한 뒤(HPM이면 **Update**) 기기 페이지에서 **Save Preferences**를 한 번 눌러 주세요. 없어진 "열림 후 자동 잠김 복귀" 설정과 예전 상태값이 정리됩니다.
 
 ### 같은 계정을 폰 앱과 같이 쓸 때
 

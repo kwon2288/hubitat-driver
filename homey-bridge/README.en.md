@@ -92,11 +92,13 @@ assistant bridges.
 
 ## Installation
 
-1. **Register the drivers**
-   Hubitat admin UI → `Drivers Code` → `New Driver` → paste in each `.groovy`
-   file under `drivers/` and save (one new driver per file)
+1. **Install the app and drivers with HPM (recommended)**
+   [Hubitat Package Manager](https://hubitatpackagemanager.hubitatcommunity.com/) (HPM) → **Install** → **Search by Keywords**, search for `Homey` → select **Homey Bridge** → **Next**. Later updates come through HPM's **Update**.
+   The app and all four drivers are installed together, and OAuth is enabled for the app. If you already installed it by hand, link it with HPM → **Package Manager Settings** → **Match Up**.
 
-2. **Register the app**
+2. **Manual install (without HPM)**
+   Hubitat admin UI → `Drivers Code` → `New Driver` → paste in each `.groovy`
+   file under `drivers/` and save (one new driver per file). Then
    `Apps Code` → `New App` → paste in `apps/homey-bridge-app.groovy` and save
 
 3. **Get a Homey Personal Access Token**
@@ -158,6 +160,8 @@ instead of waiting for the next poll.
   is always active regardless of the `Update Mode` setting.
 
 ### 1. Enable OAuth for the Hubitat app (one-time)
+
+If you installed with HPM, OAuth is already enabled; skip this step.
 
 1. Open `Apps Code` → `Homey Bridge`
 2. Top-right menu → `OAuth` → check `Enable OAuth in Apps` → `Update`

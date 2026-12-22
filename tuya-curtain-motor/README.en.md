@@ -42,7 +42,8 @@ tuya-curtain-motor/
 
 ## Installation
 
-1. In the Hubitat web UI open **Drivers Code → New Driver**, then **Import** the URL below or paste `drivers/tuya-curtain-motor.groovy`, and save.
+1. Install the driver — [Hubitat Package Manager](https://hubitatpackagemanager.hubitatcommunity.com/) (HPM) → **Install** → **Search by Keywords**, search for `Curtain` → select **Tuya Zigbee Curtain Motor** → **Next**. Later updates come through HPM's **Update**. If you already installed it by hand, link it with HPM → **Package Manager Settings** → **Match Up**.
+   Without HPM, open **Drivers Code → New Driver**, then **Import** the URL below or paste `drivers/tuya-curtain-motor.groovy`, and save.
    ```
    https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/tuya-curtain-motor/drivers/tuya-curtain-motor.groovy
    ```

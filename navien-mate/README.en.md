@@ -226,12 +226,13 @@ No Docker at all. Verified on real hardware (EME-500) including live MQTT
 state — though `wss://` support is undocumented on Hubitat's part, so it may
 vary by hub firmware build. If it doesn't work, REST control still does.
 
-1. **Drivers Code** → **New Driver** → paste
+1. **Install with HPM (recommended)** — [Hubitat Package Manager](https://hubitatpackagemanager.hubitatcommunity.com/) (HPM) → **Install** → **Search by Keywords**, search for `Navien` → select **Navien Smart Mat (On-Hub)** → **Next**. Later updates come through HPM's **Update**.
+   The connector app and both drivers (main and zone slider) are installed together. If you already installed it by hand, link it with HPM → **Package Manager Settings** → **Match Up**.
+2. **Manual install (without HPM)** — **Drivers Code** → **New Driver** → paste
    `onhub-mode/drivers/navien-smart-mat-onhub.groovy` → **Save**. Then do the
    same for `onhub-mode/drivers/navien-smart-mat-zone.groovy` (the component
    driver for per-zone sliders) — without it the zone sliders aren't
-   created (a warning is logged).
-2. **Apps Code** → **New App** → paste
+   created (a warning is logged). Finally **Apps Code** → **New App** → paste
    `onhub-mode/apps/navien-mate-connector.groovy` → **Save**.
 3. **Apps** → **Add User App** → "Navien Smart 숙면매트 (Connector)".
 4. Enter your Navien Smart username/password → tap **"로그인 및 기기 검색"**

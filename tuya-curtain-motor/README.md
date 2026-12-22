@@ -42,7 +42,8 @@ tuya-curtain-motor/
 
 ## 설치
 
-1. Hubitat 웹 UI에서 **Drivers Code → New Driver**를 열고, **Import**에 아래 주소를 넣거나 `drivers/tuya-curtain-motor.groovy` 내용을 붙여넣은 뒤 저장합니다.
+1. 드라이버 설치 — [Hubitat Package Manager](https://hubitatpackagemanager.hubitatcommunity.com/)(HPM) → **Install** → **Search by Keywords**에서 `Curtain` 검색 → **Tuya Zigbee Curtain Motor** 선택 → **Next**. 이후 업데이트도 HPM의 **Update**로 받습니다. 이미 수동으로 설치했다면 HPM → **Package Manager Settings** → **Match Up**으로 연결하세요.
+   HPM을 쓰지 않으면 **Drivers Code → New Driver**를 열고, **Import**에 아래 주소를 넣거나 `drivers/tuya-curtain-motor.groovy` 내용을 붙여넣은 뒤 저장합니다.
    ```
    https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/tuya-curtain-motor/drivers/tuya-curtain-motor.groovy
    ```

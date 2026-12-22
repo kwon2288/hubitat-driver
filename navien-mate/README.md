@@ -216,13 +216,14 @@ Docker가 전혀 필요 없습니다. 실기기(EME-500)로 MQTT 실시간 상�
 방식입니다 — 다만 `wss://` 지원이 Hubitat 공식 문서에 없는 동작이라 허브
 펌웨어 빌드에 따라 다를 수 있고, 안 되더라도 REST 제어는 정상 동작합니다.
 
-1. **Drivers Code** → **New Driver** → `onhub-mode/drivers/navien-smart-mat-onhub.groovy`
-   내용 붙여넣기 → **Save**. 이어서 같은 방식으로
-   `onhub-mode/drivers/navien-smart-mat-zone.groovy`(구역별 슬라이더용
-   컴포넌트 드라이버)도 **Save** — 이게 없으면 구역 슬라이더가 만들어지지
-   않습니다(로그에 경고가 뜹니다).
-2. **Apps Code** → **New App** → `onhub-mode/apps/navien-mate-connector.groovy` 내용
-   붙여넣기 → **Save**.
+1. **HPM으로 설치 (권장)** — [Hubitat Package Manager](https://hubitatpackagemanager.hubitatcommunity.com/)(HPM) → **Install** → **Search by Keywords**에서 `Navien` 검색 → **Navien Smart Mat (On-Hub)** 선택 → **Next**. 이후 업데이트도 HPM의 **Update**로 받습니다.
+   커넥터 앱과 드라이버 2개(본체, 구역 슬라이더)가 함께 설치됩니다. 이미 수동으로 설치했다면 HPM → **Package Manager Settings** → **Match Up**으로 연결하세요.
+2. **수동 설치 (HPM을 쓰지 않을 때)** — **Drivers Code** → **New Driver** →
+   `onhub-mode/drivers/navien-smart-mat-onhub.groovy` 내용 붙여넣기 → **Save**.
+   이어서 같은 방식으로 `onhub-mode/drivers/navien-smart-mat-zone.groovy`(구역별
+   슬라이더용 컴포넌트 드라이버)도 **Save** — 이게 없으면 구역 슬라이더가
+   만들어지지 않습니다(로그에 경고가 뜹니다). 마지막으로 **Apps Code** →
+   **New App** → `onhub-mode/apps/navien-mate-connector.groovy` 내용 붙여넣기 → **Save**.
 3. **Apps** → **Add User App** → "Navien Smart 숙면매트 (Connector)" 선택.
 4. 나비엔 스마트 아이디/비밀번호 입력 → **"로그인 및 기기 검색"** 버튼.
 5. 성공하면 자식 디바이스가 자동으로 생성되고, 곧바로 AWS IoT 접속을

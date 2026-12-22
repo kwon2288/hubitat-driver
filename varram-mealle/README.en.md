@@ -24,7 +24,8 @@ The Mealle has no public API and supports neither Matter, SmartThings, HomeKit, 
 
 If the account was created with Kakao login, a **Kakao ID alone** is enough; no token capture is needed. The driver logs in by itself and auto-discovers User / Device / Pet IDs.
 
-1. Hubitat → **Drivers Code** → **New Driver** → paste [`drivers/varram-mealle-feeder.groovy`](drivers/varram-mealle-feeder.groovy) → **Save**
+1. Install the driver — [Hubitat Package Manager](https://hubitatpackagemanager.hubitatcommunity.com/) (HPM) → **Install** → **Search by Keywords**, search for `VARRAM` → select **VARRAM Mealle Feeder** → **Next**. Later updates come through HPM's **Update**. If you already installed it by hand, link it with HPM → **Package Manager Settings** → **Match Up**.
+   Without HPM, **Drivers Code** → **New Driver** → paste [`drivers/varram-mealle-feeder.groovy`](drivers/varram-mealle-feeder.groovy) → **Save**
 2. **Devices** → **Add Device** → **Virtual** → type `VARRAM Mealle Feeder`
 3. Enter `Kakao ID`, then **Save Preferences**
 4. Success looks like `자동 검색: user=OK device=… pet=…` in the log
@@ -63,8 +64,6 @@ For non-Kakao accounts, enter the **email and password** instead of the Kakao ID
 - The response is assumed to match the Kakao one. Check the first run's log line `이메일 로그인 응답 키: …`; if no token is found, adjust the parser using the key names shown.
 - The password is stored in plain text in Hubitat settings and backups. Use a VARRAM-only password.
 - A capture of an in-app login contains the password in clear text. Never put it in docs, the repo or the wiki.
-
-> Also installable through HPM (Hubitat Package Manager) — see the root [README](../README.en.md#install-with-hpm).
 
 ## Preparing mitmproxy
 
