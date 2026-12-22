@@ -30,13 +30,13 @@ driver.
 
 ## Install with HPM
 
-In [Hubitat Package Manager](https://hubitatpackagemanager.hubitatcommunity.com/) (HPM),
-add the URL below under **Package Manager Settings → Add a custom repository**, then
-install from **Install → From a Repository**.
+This repository is listed in the official [Hubitat Package Manager](https://hubitatpackagemanager.hubitatcommunity.com/)
+(HPM) repository list. No custom repository is needed: in HPM go to **Install** →
+**Search by Keywords** and search by package name, or find it under **Browse by Tags**.
+See each project's README for package-specific install steps.
 
-```
-https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/repository.json
-```
+Repository file: `https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/repository.json`
+(If you added it earlier as a custom repository, you can remove it under **Package Manager Settings**.)
 
 Drivers you already installed by hand can be linked with **Package Manager Settings →
 Match Up** so they receive updates. `lg-thinq/` and `replica-s-pillow/` are not offered

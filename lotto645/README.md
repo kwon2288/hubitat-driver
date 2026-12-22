@@ -28,15 +28,15 @@
 
 ## 설치
 
-1. Hubitat 관리자 → **Drivers Code** → **New Driver** → **Import**
-2. 아래 주소 입력 후 Import → Save
+1. 드라이버 설치 — [Hubitat Package Manager](https://hubitatpackagemanager.hubitatcommunity.com/)(HPM) → **Install** → **Search by Keywords**에서 `Lotto` 검색 → **Lotto 645 Winning Numbers** 선택 → **Next**. 이후 업데이트도 HPM의 **Update**로 받습니다. 이미 수동으로 설치했다면 HPM → **Package Manager Settings** → **Match Up**으로 연결하세요.
+2. (HPM을 쓰지 않을 때) Hubitat 관리자 → **Drivers Code** → **New Driver** → **Import**에 아래 주소 입력 후 Import → Save
    ```
    https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/lotto645/lotto-645-driver.groovy
    ```
 3. **Devices** → **Add Device** → **Virtual** → Type 에서 `Lotto 645 Winning Numbers` 선택
 4. 디바이스 페이지에서 필요 시 내 번호를 입력하고 **Save Preferences**
 
-드라이버에 `importUrl`이 포함되어 있어, 이후 업데이트는 Drivers Code 화면에서 Import 버튼만 누르면 최신 코드를 받아올 수 있습니다.
+HPM으로 설치했다면 업데이트는 HPM의 **Update**로 받습니다. 수동으로 설치했다면 드라이버에 `importUrl`이 포함되어 있어 Drivers Code 화면에서 Import 버튼만 누르면 최신 코드를 받아올 수 있습니다.
 
 ## 설정
 

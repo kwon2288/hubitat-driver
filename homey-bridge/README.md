@@ -86,12 +86,14 @@ Homey의 media 계열 capability(`speaker_playing`, `speaker_next`, `speaker_pre
 
 ## 설치 순서
 
-1. **드라이버 등록**
-   Hubitat 관리자 페이지 → `Drivers Code` → `New Driver` → `drivers/` 안의
-   각 `.groovy` 파일 내용을 붙여넣고 저장 (파일마다 각각 새 드라이버로 등록)
+1. **HPM으로 앱·드라이버 설치 (권장)**
+   [Hubitat Package Manager](https://hubitatpackagemanager.hubitatcommunity.com/)(HPM) → **Install** → **Search by Keywords**에서 `Homey` 검색 → **Homey Bridge** 선택 → **Next**. 이후 업데이트도 HPM의 **Update**로 받습니다.
+   앱과 드라이버 4개가 함께 설치되고, 앱의 OAuth도 자동으로 켜집니다. 이미 수동으로 설치했다면 HPM → **Package Manager Settings** → **Match Up**으로 연결하세요.
 
-2. **앱 등록**
-   `Apps Code` → `New App` → `apps/homey-bridge-app.groovy` 내용을 붙여넣고 저장
+2. **수동 설치 (HPM을 쓰지 않을 때)**
+   Hubitat 관리자 페이지 → `Drivers Code` → `New Driver` → `drivers/` 안의
+   각 `.groovy` 파일 내용을 붙여넣고 저장 (파일마다 각각 새 드라이버로 등록).
+   이어서 `Apps Code` → `New App` → `apps/homey-bridge-app.groovy` 내용을 붙여넣고 저장
 
 3. **Homey Personal Access Token 발급**
    Homey 앱 → 설정 → 고급 설정 → API 키 (Homey Pro 전용, Homey Cloud 모델은 로컬
@@ -147,6 +149,8 @@ Homey에서 상태가 바뀌는 즉시 Hubitat에 반영하고 싶을 때만 필
   `Update Mode` 설정과 무관하게 항상 켜져 있습니다.
 
 ### 1. Hubitat 앱 OAuth 활성화 (최초 1회)
+
+HPM으로 설치했다면 OAuth가 이미 켜져 있으니 이 단계는 건너뜁니다.
 
 1. `Apps Code` → `Homey Bridge` 열기
 2. 우측 상단 메뉴 → `OAuth` → `Enable OAuth in Apps` 체크 → `Update`

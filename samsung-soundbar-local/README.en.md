@@ -45,17 +45,17 @@ Some later F-series bars (e.g. `HW-Q990F`) have also been reported working.
 
 ## Installation
 
-1. Hubitat → **Drivers Code** → **New Driver**
-2. Paste in [`samsung_soundbar_local.groovy`](samsung-soundbar-local/samsung_soundbar_local.groovy),
-   or use **Import** with:
+1. Install the driver — [Hubitat Package Manager](https://hubitatpackagemanager.hubitatcommunity.com/) (HPM) → **Install** → **Search by Keywords**, search for `Soundbar` → select **Samsung Soundbar Local** → **Next**. Later updates come through HPM's **Update**. If you already installed it by hand, link it with HPM → **Package Manager Settings** → **Match Up**.
+2. (Without HPM) Hubitat → **Drivers Code** → **New Driver** → paste in
+   [`drivers/samsung_soundbar_local.groovy`](drivers/samsung_soundbar_local.groovy),
+   or use **Import** with the URL below → **Save**
    ```
-   https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/samsung-soundbar-local/samsung_soundbar_local.groovy
+   https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/samsung-soundbar-local/drivers/samsung_soundbar_local.groovy
    ```
-3. **Save**
-4. **Devices** → **Add Device** → **Virtual** (or select an existing device) →
+3. **Devices** → **Add Device** → **Virtual** (or select an existing device) →
    set **Type** to `Samsung Soundbar Local`
-5. In device **Preferences**, enter the soundbar's IP address → **Save Preferences**
-6. Hit **Refresh** — the driver will request its AccessToken on the first call
+4. In device **Preferences**, enter the soundbar's IP address → **Save Preferences**
+5. Hit **Refresh** — the driver will request its AccessToken on the first call
 
 ## Configuration
 

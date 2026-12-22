@@ -49,7 +49,7 @@ UniFi 대시보드에 표시되는 백업 WAN의 IP와 `https://api.ipify.org`�
 1. [Cloudflare 대시보드](https://dash.cloudflare.com) → 프로필 아이콘 → **My Profile**
 2. **API Tokens** → **Create Token** → **Edit zone DNS** 템플릿 사용
 3. **Zone Resources**에서 전체 zone이 아닌 특정 zone으로 범위 제한
-4. Create Token → 값을 즉시 복사 (한 번만 표시됨)
+3. Create Token → 값을 즉시 복사 (한 번만 표시됨)
 
 ### Cloudflare Zone ID
 도메인의 **Overview** 페이지 → 우측 사이드바 **API** 섹션 → **Zone ID**.
@@ -84,11 +84,12 @@ Privilege Separation을 사용 중이라면, 게스트 전원 관리 권한을 �
 
 ## 설치
 
-1. Hubitat 관리자 UI → **Drivers Code** → **New Driver**
-2. [`drivers/stage4-proxmox-restart.groovy`](drivers/stage4-proxmox-restart.groovy) 붙여넣기
-3. Save
-4. **Devices** → **Add Device** → **Virtual** → 방금 만든 드라이버 타입 선택
-5. 아래 설정값 입력 → **Save Preferences**
+1. 드라이버 설치 — [Hubitat Package Manager](https://hubitatpackagemanager.hubitatcommunity.com/)(HPM) → **Install** → **Search by Keywords**에서 `WAN Failover` 검색 → **WAN Failover Monitor** 선택 → **Next**. 이후 업데이트도 HPM의 **Update**로 받습니다.
+   Stage 4(한글)는 기본으로 설치되고, 영문판과 Stage 1~3은 설치 화면에서 선택할 수 있습니다. 이미 수동으로 설치했다면 HPM → **Package Manager Settings** → **Match Up**으로 연결하세요.
+2. (HPM을 쓰지 않을 때) Hubitat 관리자 UI → **Drivers Code** → **New Driver** →
+   [`drivers/stage4-proxmox-restart.groovy`](drivers/stage4-proxmox-restart.groovy) 붙여넣기 → **Save**
+3. **Devices** → **Add Device** → **Virtual** → 방금 만든 드라이버 타입 선택
+4. 아래 설정값 입력 → **Save Preferences**
 
 ## 설정값
 

@@ -24,7 +24,8 @@
 
 카카오 계정으로 가입한 경우 mitmproxy 없이 **Kakao ID 하나**로 설정할 수 있습니다. 드라이버가 스스로 로그인해 User ID / Device ID / Pet ID를 자동으로 찾습니다.
 
-1. Hubitat → **Drivers Code** → **New Driver** → [`drivers/varram-mealle-feeder.groovy`](drivers/varram-mealle-feeder.groovy) 붙여넣기 → **Save**
+1. 드라이버 설치 — [Hubitat Package Manager](https://hubitatpackagemanager.hubitatcommunity.com/)(HPM) → **Install** → **Search by Keywords**에서 `VARRAM` 검색 → **VARRAM Mealle Feeder** 선택 → **Next**. 이후 업데이트도 HPM의 **Update**로 받습니다. 이미 수동으로 설치했다면 HPM → **Package Manager Settings** → **Match Up**으로 연결하세요.
+   HPM을 쓰지 않으면 **Drivers Code** → **New Driver** → [`drivers/varram-mealle-feeder.groovy`](drivers/varram-mealle-feeder.groovy) 붙여넣기 → **Save**
 2. **Devices** → **Add Device** → **Virtual** → Type `VARRAM Mealle Feeder`
 3. `Kakao ID`를 입력하고 **Save Preferences**
 4. 로그에 `자동 검색: user=OK device=… pet=…`이 나오면 성공
@@ -63,8 +64,6 @@ Kakao ID는 카카오 로그인 시 앱이 서버로 보내는 숫자 값(카카
 - 응답 구조는 카카오와 같은 것으로 가정했습니다. 첫 실행 시 로그의 `이메일 로그인 응답 키: …`로 확인하세요. 토큰을 못 찾으면 이 줄의 키 이름을 기준으로 파서를 맞추면 됩니다.
 - 비밀번호는 Hubitat 설정과 백업에 평문으로 저장됩니다. 바램펫 전용 비밀번호를 쓰고, 다른 곳과 겹치지 않게 하세요.
 - 앱에서 로그인한 상태의 캡처 파일에는 비밀번호가 그대로 들어 있습니다. 문서·저장소·위키에 올리지 마세요.
-
-> HPM(Hubitat Package Manager)으로도 설치할 수 있습니다 — 저장소 루트 [README](../README.md#hpm으로-설치)를 참고하세요.
 
 ## mitmproxy 준비
 

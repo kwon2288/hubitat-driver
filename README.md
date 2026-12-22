@@ -29,13 +29,13 @@ Hubitat Elevation용 커스텀 드라이버 모음입니다. 프로젝트별로 
 
 ## HPM으로 설치
 
-[Hubitat Package Manager](https://hubitatpackagemanager.hubitatcommunity.com/)(HPM)에서
-**Package Manager Settings → Add a custom repository**에 아래 URL을 추가한 뒤
-**Install → From a Repository**에서 설치합니다.
+이 저장소는 [Hubitat Package Manager](https://hubitatpackagemanager.hubitatcommunity.com/)(HPM)
+공식 저장소 목록에 등록되어 있습니다. 따로 저장소를 추가할 필요 없이 HPM → **Install** →
+**Search by Keywords**에서 패키지 이름으로 검색하거나, **Browse by Tags**에서 찾아 설치합니다.
+패키지별 설치 방법은 각 프로젝트 README의 설치 항목을 참고하세요.
 
-```
-https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/repository.json
-```
+저장소 목록 파일: `https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/repository.json`
+(예전에 custom repository로 추가했다면 **Package Manager Settings**에서 지워도 됩니다.)
 
 이미 수동으로 설치한 드라이버는 **Package Manager Settings → Match Up**으로 연결하면
 이후 업데이트를 받을 수 있습니다. `lg-thinq/`, `replica-s-pillow/`은 HPM 패키지로

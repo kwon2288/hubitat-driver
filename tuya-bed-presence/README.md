@@ -40,7 +40,8 @@ tuya-bed-presence/
 
 ## 설치
 
-1. Hubitat 웹 UI에서 **Drivers Code → New Driver**를 열고 `drivers/tuya-bed-presence-sensor.groovy` 내용을 붙여넣은 뒤 저장합니다.
+1. 드라이버 설치 — [Hubitat Package Manager](https://hubitatpackagemanager.hubitatcommunity.com/)(HPM) → **Install** → **Search by Keywords**에서 `Bed Presence` 검색 → **Tuya Zigbee Bed Presence Sensor** 선택 → **Next**. 이후 업데이트도 HPM의 **Update**로 받습니다. 이미 수동으로 설치했다면 HPM → **Package Manager Settings** → **Match Up**으로 연결하세요.
+   HPM을 쓰지 않으면 **Drivers Code → New Driver**를 열고 `drivers/tuya-bed-presence-sensor.groovy` 내용을 붙여넣은 뒤 저장합니다.
 2. 센서를 페어링합니다. 배터리를 넣고 케이스의 리셋 버튼을 약 5초 누르면 LED가 깜빡이며 페어링 모드로 들어갑니다.
 3. 이미 다른 드라이버로 등록된 경우, 기기 페이지에서 **Type**을 `Tuya Zigbee Bed Presence Sensor`로 바꾸고 **Save Device**를 누릅니다.
 4. **Configure**를 누른 뒤 스트랩을 눌렀다 떼면서 `presence` 값이 바뀌는지 확인합니다.

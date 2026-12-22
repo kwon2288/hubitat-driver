@@ -46,17 +46,17 @@
 
 ## 설치 방법
 
-1. Hubitat → **Drivers Code** → **New Driver**
-2. [`samsung_soundbar_local.groovy`](samsung-soundbar-local/samsung_soundbar_local.groovy)
-   내용을 붙여넣거나, **Import** 기능으로 아래 주소 사용:
+1. 드라이버 설치 — [Hubitat Package Manager](https://hubitatpackagemanager.hubitatcommunity.com/)(HPM) → **Install** → **Search by Keywords**에서 `Soundbar` 검색 → **Samsung Soundbar Local** 선택 → **Next**. 이후 업데이트도 HPM의 **Update**로 받습니다. 이미 수동으로 설치했다면 HPM → **Package Manager Settings** → **Match Up**으로 연결하세요.
+2. (HPM을 쓰지 않을 때) Hubitat → **Drivers Code** → **New Driver** →
+   [`drivers/samsung_soundbar_local.groovy`](drivers/samsung_soundbar_local.groovy)
+   내용을 붙여넣거나, **Import** 기능으로 아래 주소 사용 → **Save**
    ```
-   https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/samsung-soundbar-local/samsung_soundbar_local.groovy
+   https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/samsung-soundbar-local/drivers/samsung_soundbar_local.groovy
    ```
-3. **Save**
-4. **Devices** → **Add Device** → **Virtual**(또는 기존 기기) → **Type**을
+3. **Devices** → **Add Device** → **Virtual**(또는 기존 기기) → **Type**을
    `Samsung Soundbar Local`로 지정
-5. 기기 **Preferences**에서 사운드바 IP 주소 입력 후 **Save Preferences**
-6. **Refresh** 실행 — 최초 호출 시 자동으로 AccessToken을 발급받습니다
+4. 기기 **Preferences**에서 사운드바 IP 주소 입력 후 **Save Preferences**
+5. **Refresh** 실행 — 최초 호출 시 자동으로 AccessToken을 발급받습니다
 
 ## 설정값
 

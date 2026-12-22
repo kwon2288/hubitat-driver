@@ -76,7 +76,7 @@ added latency or resource use) the rest of the time.
 1. [Cloudflare dashboard](https://dash.cloudflare.com) → profile icon → **My Profile**
 2. **API Tokens** → **Create Token** → use the **Edit zone DNS** template
 3. Under **Zone Resources**, scope it to the specific zone (not all zones)
-4. Create Token → copy the value immediately (shown once)
+3. Create Token → copy the value immediately (shown once)
 
 ### Cloudflare Zone ID
 Domain's **Overview** page → right sidebar **API** section → **Zone ID**.
@@ -112,11 +112,12 @@ If Privilege Separation is on, grant the token permission to power-manage guests
 
 ## Installation
 
-1. Hubitat admin UI → **Drivers Code** → **New Driver**
-2. Paste [`drivers/stage4-proxmox-restart.groovy`](drivers/stage4-proxmox-restart.groovy)
-3. Save
-4. **Devices** → **Add Device** → **Virtual** → select the new driver type
-5. Configure preferences below → **Save Preferences**
+1. Install the driver — [Hubitat Package Manager](https://hubitatpackagemanager.hubitatcommunity.com/) (HPM) → **Install** → **Search by Keywords**, search for `WAN Failover` → select **WAN Failover Monitor** → **Next**. Later updates come through HPM's **Update**.
+   Stage 4 (Korean labels) is installed by default; the English build and Stages 1–3 are optional on the install screen. If you already installed it by hand, link it with HPM → **Package Manager Settings** → **Match Up**.
+2. (Without HPM) Hubitat admin UI → **Drivers Code** → **New Driver** → paste
+   [`drivers/stage4-proxmox-restart.groovy`](drivers/stage4-proxmox-restart.groovy) → **Save**
+3. **Devices** → **Add Device** → **Virtual** → select the new driver type
+4. Configure preferences below → **Save Preferences**
 
 ## Configuration
 

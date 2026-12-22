@@ -40,7 +40,8 @@ tuya-bed-presence/
 
 ## Installation
 
-1. In the Hubitat web UI, open **Drivers Code → New Driver**, paste the contents of `drivers/tuya-bed-presence-sensor.groovy` and save.
+1. Install the driver — [Hubitat Package Manager](https://hubitatpackagemanager.hubitatcommunity.com/) (HPM) → **Install** → **Search by Keywords**, search for `Bed Presence` → select **Tuya Zigbee Bed Presence Sensor** → **Next**. Later updates come through HPM's **Update**. If you already installed it by hand, link it with HPM → **Package Manager Settings** → **Match Up**.
+   Without HPM, open **Drivers Code → New Driver**, paste the contents of `drivers/tuya-bed-presence-sensor.groovy` and save.
 2. Pair the sensor: insert the battery and hold the reset button on the case for about 5 seconds until the LED blinks.
 3. If the device was already joined with another driver, change **Type** to `Tuya Zigbee Bed Presence Sensor` on the device page and click **Save Device**.
 4. Click **Configure**, then press and release the strap and check that `presence` changes.
