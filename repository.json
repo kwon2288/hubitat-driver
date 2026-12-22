@@ -38,18 +38,6 @@
       ]
     },
     {
-      "id": "0cb153e7-58c2-5c11-ac35-abc86cd69a6c",
-      "name": "Navien Smart Mat (Bridge)",
-      "category": "Integrations",
-      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/navien-mate/bridge-mode/packageManifest.json",
-      "description": "Navien smart sleep mat driver for the Docker bridge mode (bridge container installed separately). Korea-only service.",
-      "tags": [
-        "LAN",
-        "Climate Control",
-        "Sleep"
-      ]
-    },
-    {
       "id": "462570f8-3634-5def-badb-ff271f210859",
       "name": "Samsung Soundbar Local",
       "category": "Integrations",
