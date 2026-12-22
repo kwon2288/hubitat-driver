@@ -1,0 +1,127 @@
+{
+  "author": "kwon2288",
+  "gitHubUrl": "https://github.com/kwon2288",
+  "packages": [
+    {
+      "id": "3e426ee4-4d7c-5fdc-b842-9045cb3ddb84",
+      "name": "Homey Bridge",
+      "category": "Integrations",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/homey-bridge/packageManifest.json",
+      "description": "Homey Pro devices into Hubitat via the Homey local REST API (switch, dimmer, radio, generic drivers).",
+      "tags": [
+        "Integrations",
+        "LAN"
+      ]
+    },
+    {
+      "id": "8419aa59-5d1a-5832-a9f7-b14809ec8e04",
+      "name": "Lotto 645 Winning Numbers",
+      "category": "Integrations",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/lotto645/packageManifest.json",
+      "description": "Fetches Korean Lotto 6/45 winning numbers from Dhlottery every Saturday and checks them against your own numbers.",
+      "tags": [
+        "Integrations",
+        "Notifications"
+      ]
+    },
+    {
+      "id": "2a231b66-e96b-5369-862c-0c5d3c95daba",
+      "name": "Navien Smart Mat (On-Hub)",
+      "category": "Integrations",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/navien-mate/onhub-mode/packageManifest.json",
+      "description": "Navien smart sleep mat via the Navien cloud, app + drivers only (no Docker bridge).",
+      "tags": [
+        "Climate Control",
+        "Cloud"
+      ]
+    },
+    {
+      "id": "0cb153e7-58c2-5c11-ac35-abc86cd69a6c",
+      "name": "Navien Smart Mat (Bridge)",
+      "category": "Integrations",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/navien-mate/bridge-mode/packageManifest.json",
+      "description": "Navien smart sleep mat driver for the Docker bridge mode (bridge container installed separately).",
+      "tags": [
+        "Climate Control",
+        "LAN"
+      ]
+    },
+    {
+      "id": "462570f8-3634-5def-badb-ff271f210859",
+      "name": "Samsung Soundbar Local",
+      "category": "Integrations",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/samsung-soundbar-local/packageManifest.json",
+      "description": "Local LAN control of 2024+ Samsung Wi-Fi soundbars over the TCP 1516 JSON-RPC API.",
+      "tags": [
+        "Audio",
+        "LAN"
+      ]
+    },
+    {
+      "id": "d67251c7-1355-57a4-9b32-67fb920739c2",
+      "name": "Solity Doorlock (Cloud)",
+      "category": "Integrations",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/solity-doorlock-cloud/packageManifest.json",
+      "description": "SOLITY smart doorlock control and entry-log polling via the Solity cloud API, without SmartThings.",
+      "tags": [
+        "Locks",
+        "Cloud"
+      ]
+    },
+    {
+      "id": "cb5ee7e6-7086-55c7-a386-e2d87bcc234c",
+      "name": "Tuya Zigbee Bed Presence Sensor",
+      "category": "Integrations",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/tuya-bed-presence/packageManifest.json",
+      "description": "Zigbee driver for Tuya TS0601 pressure-strap bed presence sensors.",
+      "tags": [
+        "Zigbee",
+        "Presence"
+      ]
+    },
+    {
+      "id": "4e6db0df-2744-5f62-b886-c2ce85787613",
+      "name": "Tuya Zigbee Curtain Motor",
+      "category": "Integrations",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/tuya-curtain-motor/packageManifest.json",
+      "description": "Zigbee driver for Tuya TS0601_cover_8 curtain motors with position query and command retry.",
+      "tags": [
+        "Zigbee",
+        "Window Shades"
+      ]
+    },
+    {
+      "id": "d5945742-5806-5819-a18c-36fbcf9a894c",
+      "name": "VARRAM Mealle Feeder",
+      "category": "Integrations",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/varram-mealle/packageManifest.json",
+      "description": "VARRAM Mealle automatic pet feeder control (manual feed, schedules, intake) via the VARRAM cloud.",
+      "tags": [
+        "Pets",
+        "Cloud"
+      ]
+    },
+    {
+      "id": "4aa5631c-9a30-554e-b656-046a0b871b40",
+      "name": "WAN Failover Monitor",
+      "category": "Utility",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/wan-failover-monitor/packageManifest.json",
+      "description": "Detects WAN failover by public IP polling, updates Cloudflare DDNS and restarts Docker/Proxmox workloads.",
+      "tags": [
+        "Utility",
+        "LAN"
+      ]
+    },
+    {
+      "id": "17e87564-eda5-59ad-9bcf-e2df53c0cad8",
+      "name": "Withings (Hubitat 2.5.x fix)",
+      "category": "Integrations",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/withings/packageManifest.json",
+      "description": "lnjustin/hubitat-withings v1.7.4 patched to run on Hubitat 2.5.x (metaClass fix in Withings User).",
+      "tags": [
+        "Health",
+        "Cloud"
+      ]
+    }
+  ]
+}

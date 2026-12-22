@@ -64,7 +64,7 @@ Kakao ID는 카카오 로그인 시 앱이 서버로 보내는 숫자 값(카카
 - 비밀번호는 Hubitat 설정과 백업에 평문으로 저장됩니다. 바램펫 전용 비밀번호를 쓰고, 다른 곳과 겹치지 않게 하세요.
 - 앱에서 로그인한 상태의 캡처 파일에는 비밀번호가 그대로 들어 있습니다. 문서·저장소·위키에 올리지 마세요.
 
-> HPM(Hubitat Package Manager)은 지원하지 않습니다.
+> HPM(Hubitat Package Manager)으로도 설치할 수 있습니다 — 저장소 루트 [README](../README.md#hpm으로-설치)를 참고하세요.
 
 ## mitmproxy 준비
 

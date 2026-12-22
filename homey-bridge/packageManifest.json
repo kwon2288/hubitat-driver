@@ -1,0 +1,49 @@
+{
+  "packageName": "Homey Bridge",
+  "author": "kwon2288",
+  "version": "1.0.0",
+  "minimumHEVersion": "2.3.0",
+  "dateReleased": "2026-12-22",
+  "documentationLink": "https://github.com/kwon2288/hubitat-driver/tree/main/homey-bridge",
+  "apps": [
+    {
+      "id": "6f1d84bf-17a5-5add-bce1-31ce687db47e",
+      "name": "Homey Bridge",
+      "namespace": "kwon2288",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/homey-bridge/apps/homey-bridge-app.groovy",
+      "required": true,
+      "oauth": true,
+      "primary": true
+    }
+  ],
+  "drivers": [
+    {
+      "id": "26a601cd-3dc2-5350-8ee7-18c0123742ab",
+      "name": "Homey Switch",
+      "namespace": "kwon2288",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/homey-bridge/drivers/homey-switch-driver.groovy",
+      "required": true
+    },
+    {
+      "id": "13e7012a-2b2b-58f9-981c-9301ddba42f0",
+      "name": "Homey Dimmer",
+      "namespace": "kwon2288",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/homey-bridge/drivers/homey-dimmer-driver.groovy",
+      "required": true
+    },
+    {
+      "id": "30ee7d0c-8fae-53a7-b952-661d008b69ca",
+      "name": "Homey OnAir Radio",
+      "namespace": "kwon2288",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/homey-bridge/drivers/homey-onair-radio-driver.groovy",
+      "required": true
+    },
+    {
+      "id": "45bcc903-45d6-5fb1-a675-1c05b4caea2c",
+      "name": "Homey Generic Device",
+      "namespace": "kwon2288",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/homey-bridge/drivers/homey-generic-device-driver.groovy",
+      "required": true
+    }
+  ]
+}

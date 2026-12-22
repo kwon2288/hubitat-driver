@@ -1,0 +1,17 @@
+{
+  "packageName": "Tuya Zigbee Curtain Motor",
+  "author": "kwon2288",
+  "version": "1.1.0",
+  "minimumHEVersion": "2.3.0",
+  "dateReleased": "2026-12-22",
+  "documentationLink": "https://github.com/kwon2288/hubitat-driver/tree/main/tuya-curtain-motor",
+  "drivers": [
+    {
+      "id": "cf925a8d-f692-5bb8-b750-62a924ab243b",
+      "name": "Tuya Zigbee Curtain Motor",
+      "namespace": "kwon2288",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/tuya-curtain-motor/drivers/tuya-curtain-motor.groovy",
+      "required": true
+    }
+  ]
+}

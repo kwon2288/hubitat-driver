@@ -1,0 +1,17 @@
+{
+  "packageName": "Navien Smart Mat (Bridge)",
+  "author": "kwon2288",
+  "version": "1.0.0",
+  "minimumHEVersion": "2.3.0",
+  "dateReleased": "2026-12-22",
+  "documentationLink": "https://github.com/kwon2288/hubitat-driver/tree/main/navien-mate",
+  "drivers": [
+    {
+      "id": "0ee7e8af-21ee-5296-b928-e0c9edc26b33",
+      "name": "Navien Smart 숙면매트",
+      "namespace": "kwon2288",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/navien-mate/bridge-mode/drivers/navien-smart-mat.groovy",
+      "required": true
+    }
+  ]
+}
