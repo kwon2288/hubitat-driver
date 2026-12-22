@@ -28,6 +28,20 @@ More drivers will be added here over time — see each project's own
 `README.md` for installation and configuration details specific to that
 driver.
 
+## Install with HPM
+
+In [Hubitat Package Manager](https://hubitatpackagemanager.hubitatcommunity.com/) (HPM),
+add the URL below under **Package Manager Settings → Add a custom repository**, then
+install from **Install → From a Repository**.
+
+```
+https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/repository.json
+```
+
+Drivers you already installed by hand can be linked with **Package Manager Settings →
+Match Up** so they receive updates. `lg-thinq/` and `replica-s-pillow/` are not offered
+as HPM packages; install `awair-omni-local/` through the `Hubitat-AwAir` package.
+
 ## Repository structure
 
 ```
@@ -35,9 +49,11 @@ hubitat-driver/
 ├── README.md                  Korean (default)
 ├── README.en.md                (this file)
 ├── LICENSE                    (Apache 2.0, applies repo-wide)
+├── repository.json            HPM repository list (points at each packageManifest.json)
 └── <project-name>/
     ├── README.md               project-specific docs
     ├── README.en.md            (optional) English project docs
+    ├── packageManifest.json    (optional) HPM package manifest
     ├── drivers/                 .groovy driver files for that project
     │   └── *.groovy
     └── scripts/                 optional companion scripts (non-Hubitat)

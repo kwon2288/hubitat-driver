@@ -1,0 +1,17 @@
+{
+  "packageName": "Tuya Zigbee Bed Presence Sensor",
+  "author": "kwon2288",
+  "version": "1.3.6",
+  "minimumHEVersion": "2.3.0",
+  "dateReleased": "2026-12-22",
+  "documentationLink": "https://github.com/kwon2288/hubitat-driver/tree/main/tuya-bed-presence",
+  "drivers": [
+    {
+      "id": "0ad4d3ad-26fd-547e-81f3-9143016f939a",
+      "name": "Tuya Zigbee Bed Presence Sensor",
+      "namespace": "kwon2288",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/tuya-bed-presence/drivers/tuya-bed-presence-sensor.groovy",
+      "required": true
+    }
+  ]
+}

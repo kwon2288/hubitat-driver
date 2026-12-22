@@ -1,0 +1,17 @@
+{
+  "packageName": "Solity Doorlock (Cloud)",
+  "author": "kwon2288",
+  "version": "1.2.6",
+  "minimumHEVersion": "2.3.0",
+  "dateReleased": "2026-12-22",
+  "documentationLink": "https://github.com/kwon2288/hubitat-driver/tree/main/solity-doorlock-cloud",
+  "drivers": [
+    {
+      "id": "b65c0159-b4bf-54ca-bab1-c7702bfb986b",
+      "name": "Solity Doorlock (Cloud)",
+      "namespace": "kwon2288",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/solity-doorlock-cloud/drivers/solity-doorlock-cloud.groovy",
+      "required": true
+    }
+  ]
+}

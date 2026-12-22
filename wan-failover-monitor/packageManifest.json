@@ -1,0 +1,45 @@
+{
+  "packageName": "WAN Failover Monitor",
+  "author": "kwon2288",
+  "version": "1.0.0",
+  "minimumHEVersion": "2.3.0",
+  "dateReleased": "2026-12-22",
+  "documentationLink": "https://github.com/kwon2288/hubitat-driver/tree/main/wan-failover-monitor",
+  "drivers": [
+    {
+      "id": "ec41cdf7-5fb8-597c-a570-adca905c5002",
+      "name": "Public IP WAN Monitor - Stage 4",
+      "namespace": "kwon2288",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/wan-failover-monitor/drivers/stage4-proxmox-restart.groovy",
+      "required": true
+    },
+    {
+      "id": "3ef03da2-2b14-5db9-af7c-ffeaecc225c8",
+      "name": "Public IP WAN Monitor (EN)",
+      "namespace": "kwon2288",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/wan-failover-monitor/drivers/stage4-proxmox-restart-en.groovy",
+      "required": false
+    },
+    {
+      "id": "adc659af-aadc-50cf-ab98-1c1397cb56d7",
+      "name": "Public IP WAN Monitor - Stage 1",
+      "namespace": "kwon2288",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/wan-failover-monitor/drivers/stage1-wan-ip-monitor.groovy",
+      "required": false
+    },
+    {
+      "id": "b699d768-5d07-5d97-baab-9969d9f1bb5b",
+      "name": "Public IP WAN Monitor - Stage 2",
+      "namespace": "kwon2288",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/wan-failover-monitor/drivers/stage2-cloudflare-ddns.groovy",
+      "required": false
+    },
+    {
+      "id": "48361ebd-1ad1-5490-b9c4-c370d12496ea",
+      "name": "Public IP WAN Monitor - Stage 3",
+      "namespace": "kwon2288",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/wan-failover-monitor/drivers/stage3-portainer-restart.groovy",
+      "required": false
+    }
+  ]
+}

@@ -27,6 +27,20 @@ Hubitat Elevation용 커스텀 드라이버 모음입니다. 프로젝트별로 
 드라이버는 계속 추가될 예정입니다 — 설치·설정에 관한 프로젝트별 상세 내용은 각
 프로젝트 자체의 `README.md`를 참고하세요.
 
+## HPM으로 설치
+
+[Hubitat Package Manager](https://hubitatpackagemanager.hubitatcommunity.com/)(HPM)에서
+**Package Manager Settings → Add a custom repository**에 아래 URL을 추가한 뒤
+**Install → From a Repository**에서 설치합니다.
+
+```
+https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/repository.json
+```
+
+이미 수동으로 설치한 드라이버는 **Package Manager Settings → Match Up**으로 연결하면
+이후 업데이트를 받을 수 있습니다. `lg-thinq/`, `replica-s-pillow/`은 HPM 패키지로
+제공하지 않으며, `awair-omni-local/`은 `Hubitat-AwAir` 패키지로 설치하세요.
+
 ## 저장소 구조
 
 ```
@@ -34,9 +48,11 @@ hubitat-driver/
 ├── README.md                  (이 파일, 한국어 기본)
 ├── README.en.md                English version
 ├── LICENSE                    (Apache 2.0, 저장소 전체에 적용)
+├── repository.json            HPM 저장소 목록 (패키지별 packageManifest.json을 가리킴)
 └── <project-name>/
     ├── README.md               프로젝트별 문서
     ├── README.en.md            (선택) 프로젝트별 영어 문서
+    ├── packageManifest.json    (선택) HPM 패키지 매니페스트
     ├── drivers/                 해당 프로젝트의 .groovy 드라이버 파일
     │   └── *.groovy
     └── scripts/                 선택적 부속 스크립트 (Hubitat 외부용)

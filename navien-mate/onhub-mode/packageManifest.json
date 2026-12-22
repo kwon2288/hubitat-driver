@@ -1,0 +1,34 @@
+{
+  "packageName": "Navien Smart Mat (On-Hub)",
+  "author": "kwon2288",
+  "version": "2.0.0",
+  "minimumHEVersion": "2.3.0",
+  "dateReleased": "2026-12-22",
+  "documentationLink": "https://github.com/kwon2288/hubitat-driver/tree/main/navien-mate",
+  "apps": [
+    {
+      "id": "f7b4fc48-dac2-532d-8f1a-26a8c92667f1",
+      "name": "Navien Smart 숙면매트 (Connector)",
+      "namespace": "kwon2288",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/navien-mate/onhub-mode/apps/navien-mate-connector.groovy",
+      "required": true,
+      "primary": true
+    }
+  ],
+  "drivers": [
+    {
+      "id": "e8eeb27a-918c-5a93-916c-cb24696ca31f",
+      "name": "Navien Smart 숙면매트 (On-Hub)",
+      "namespace": "kwon2288",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/navien-mate/onhub-mode/drivers/navien-smart-mat-onhub.groovy",
+      "required": true
+    },
+    {
+      "id": "1f10cb94-db59-532d-90fb-3289bf1483c4",
+      "name": "Navien Smart 숙면매트 (구역 슬라이더)",
+      "namespace": "kwon2288",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/navien-mate/onhub-mode/drivers/navien-smart-mat-zone.groovy",
+      "required": true
+    }
+  ]
+}

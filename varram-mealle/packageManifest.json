@@ -1,0 +1,17 @@
+{
+  "packageName": "VARRAM Mealle Feeder",
+  "author": "kwon2288",
+  "version": "7.1.0",
+  "minimumHEVersion": "2.3.0",
+  "dateReleased": "2026-12-22",
+  "documentationLink": "https://github.com/kwon2288/hubitat-driver/tree/main/varram-mealle",
+  "drivers": [
+    {
+      "id": "df4516b1-8b19-534b-b901-f5461b7b1273",
+      "name": "VARRAM Mealle Feeder",
+      "namespace": "kwon2288",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/varram-mealle/drivers/varram-mealle-feeder.groovy",
+      "required": true
+    }
+  ]
+}

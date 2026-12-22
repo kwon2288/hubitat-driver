@@ -1,0 +1,17 @@
+{
+  "packageName": "Lotto 645 Winning Numbers",
+  "author": "kwon2288",
+  "version": "1.0.0",
+  "minimumHEVersion": "2.3.0",
+  "dateReleased": "2026-12-22",
+  "documentationLink": "https://github.com/kwon2288/hubitat-driver/tree/main/lotto645",
+  "drivers": [
+    {
+      "id": "73405f9b-2c2e-5a09-8f58-5d9d4537e564",
+      "name": "Lotto 645 Winning Numbers",
+      "namespace": "kwon2288",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/lotto645/lotto-645-driver.groovy",
+      "required": true
+    }
+  ]
+}

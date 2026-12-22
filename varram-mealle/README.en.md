@@ -64,7 +64,7 @@ For non-Kakao accounts, enter the **email and password** instead of the Kakao ID
 - The password is stored in plain text in Hubitat settings and backups. Use a VARRAM-only password.
 - A capture of an in-app login contains the password in clear text. Never put it in docs, the repo or the wiki.
 
-> HPM (Hubitat Package Manager) is not supported.
+> Also installable through HPM (Hubitat Package Manager) — see the root [README](../README.en.md#install-with-hpm).
 
 ## Preparing mitmproxy
 

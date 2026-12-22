@@ -1,0 +1,64 @@
+{
+  "packageName": "Withings (Hubitat 2.5.x fix)",
+  "author": "kwon2288",
+  "version": "1.7.5",
+  "minimumHEVersion": "2.3.0",
+  "dateReleased": "2026-12-22",
+  "documentationLink": "https://github.com/kwon2288/hubitat-driver/tree/main/withings",
+  "apps": [
+    {
+      "id": "364c4ac1-2d5f-5736-8493-2098d34e7e12",
+      "name": "Withings Integration",
+      "namespace": "lnjustin",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/withings/apps/Withings_Integration.groovy",
+      "required": true,
+      "primary": true
+    },
+    {
+      "id": "8a8b6be5-3ee0-5f05-9e26-1b256e2bd9c4",
+      "name": "Withings User",
+      "namespace": "lnjustin",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/withings/apps/Withings_User.groovy",
+      "required": true,
+      "oauth": true,
+      "primary": false
+    }
+  ],
+  "drivers": [
+    {
+      "id": "d7608488-07e7-5058-834f-0ceb22c1b9a1",
+      "name": "Withings Activity Tracker",
+      "namespace": "lnjustin",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/withings/drivers/Withings_Activity_Tracker.groovy",
+      "required": true
+    },
+    {
+      "id": "3912717d-1ef1-5287-8400-b6c43ba052c8",
+      "name": "Withings Blood Pressure Monitor",
+      "namespace": "lnjustin",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/withings/drivers/Withings_Blood_Pressure_Monitor.groovy",
+      "required": true
+    },
+    {
+      "id": "caaac7cf-b73d-53a4-89f1-fb0cc558a0f7",
+      "name": "Withings Scale",
+      "namespace": "lnjustin",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/withings/drivers/Withings_Scale.groovy",
+      "required": true
+    },
+    {
+      "id": "734ecbf4-2a92-5c49-8044-04c9d3176561",
+      "name": "Withings Sleep Sensor",
+      "namespace": "lnjustin",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/withings/drivers/Withings_Sleep_Sensor.groovy",
+      "required": true
+    },
+    {
+      "id": "80a17b05-0143-5afd-97c4-ed818b9beae2",
+      "name": "Withings Thermometer",
+      "namespace": "lnjustin",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/withings/drivers/Withings_Thermometer.groovy",
+      "required": true
+    }
+  ]
+}

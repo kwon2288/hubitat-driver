@@ -1,0 +1,17 @@
+{
+  "packageName": "Samsung Soundbar Local",
+  "author": "kwon2288",
+  "version": "1.0.0",
+  "minimumHEVersion": "2.3.0",
+  "dateReleased": "2026-12-22",
+  "documentationLink": "https://github.com/kwon2288/hubitat-driver/tree/main/samsung-soundbar-local",
+  "drivers": [
+    {
+      "id": "0667ba38-836c-5363-9f9c-50f9f61ac0d7",
+      "name": "Samsung Soundbar Local",
+      "namespace": "kwon2288",
+      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/samsung-soundbar-local/drivers/samsung_soundbar_local.groovy",
+      "required": true
+    }
+  ]
+}
