@@ -9,8 +9,9 @@
       "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/homey-bridge/packageManifest.json",
       "description": "Homey Pro devices into Hubitat via the Homey local REST API (switch, dimmer, radio, generic drivers).",
       "tags": [
-        "Integrations",
-        "LAN"
+        "LAN",
+        "Lights & Switches",
+        "Multimedia"
       ]
     },
     {
@@ -20,8 +21,8 @@
       "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/lotto645/packageManifest.json",
       "description": "Fetches Korean Lotto 6/45 winning numbers from Dhlottery every Saturday and checks them against your own numbers.",
       "tags": [
-        "Integrations",
-        "Notifications"
+        "Notifications",
+        "Cloud"
       ]
     },
     {
@@ -29,10 +30,11 @@
       "name": "Navien Smart Mat (On-Hub)",
       "category": "Integrations",
       "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/navien-mate/onhub-mode/packageManifest.json",
-      "description": "Navien smart sleep mat via the Navien cloud, app + drivers only (no Docker bridge).",
+      "description": "Navien smart sleep mat via the Navien cloud, app + drivers only (no Docker bridge). Uses an unofficial cloud API. Korea-only service.",
       "tags": [
+        "Cloud",
         "Climate Control",
-        "Cloud"
+        "Sleep"
       ]
     },
     {
@@ -40,10 +42,11 @@
       "name": "Navien Smart Mat (Bridge)",
       "category": "Integrations",
       "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/navien-mate/bridge-mode/packageManifest.json",
-      "description": "Navien smart sleep mat driver for the Docker bridge mode (bridge container installed separately).",
+      "description": "Navien smart sleep mat driver for the Docker bridge mode (bridge container installed separately). Korea-only service.",
       "tags": [
+        "LAN",
         "Climate Control",
-        "LAN"
+        "Sleep"
       ]
     },
     {
@@ -53,8 +56,9 @@
       "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/samsung-soundbar-local/packageManifest.json",
       "description": "Local LAN control of 2024+ Samsung Wi-Fi soundbars over the TCP 1516 JSON-RPC API.",
       "tags": [
-        "Audio",
-        "LAN"
+        "LAN",
+        "Speakers",
+        "Multimedia"
       ]
     },
     {
@@ -62,10 +66,11 @@
       "name": "Solity Doorlock (Cloud)",
       "category": "Integrations",
       "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/solity-doorlock-cloud/packageManifest.json",
-      "description": "SOLITY smart doorlock control and entry-log polling via the Solity cloud API, without SmartThings.",
+      "description": "SOLITY smart doorlock control and entry-log polling via the Solity cloud API, without SmartThings. Uses an unofficial cloud API.",
       "tags": [
+        "Cloud",
         "Locks",
-        "Cloud"
+        "Doors & Windows"
       ]
     },
     {
@@ -76,7 +81,8 @@
       "description": "Zigbee driver for Tuya TS0601 pressure-strap bed presence sensors.",
       "tags": [
         "Zigbee",
-        "Presence"
+        "Presence & Location",
+        "Sleep"
       ]
     },
     {
@@ -87,7 +93,7 @@
       "description": "Zigbee driver for Tuya TS0601_cover_8 curtain motors with position query and command retry.",
       "tags": [
         "Zigbee",
-        "Window Shades"
+        "Window Coverings"
       ]
     },
     {
@@ -95,10 +101,11 @@
       "name": "VARRAM Mealle Feeder",
       "category": "Integrations",
       "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/varram-mealle/packageManifest.json",
-      "description": "VARRAM Mealle automatic pet feeder control (manual feed, schedules, intake) via the VARRAM cloud.",
+      "description": "VARRAM Mealle automatic pet feeder control (manual feed, schedules, intake) via the VARRAM cloud. Uses an unofficial cloud API.",
       "tags": [
-        "Pets",
-        "Cloud"
+        "Cloud",
+        "Pets & Animals",
+        "Appliances"
       ]
     },
     {
@@ -108,19 +115,9 @@
       "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/wan-failover-monitor/packageManifest.json",
       "description": "Detects WAN failover by public IP polling, updates Cloudflare DDNS and restarts Docker/Proxmox workloads.",
       "tags": [
-        "Utility",
-        "LAN"
-      ]
-    },
-    {
-      "id": "17e87564-eda5-59ad-9bcf-e2df53c0cad8",
-      "name": "Withings (Hubitat 2.5.x fix)",
-      "category": "Integrations",
-      "location": "https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/withings/packageManifest.json",
-      "description": "lnjustin/hubitat-withings v1.7.4 patched to run on Hubitat 2.5.x (metaClass fix in Withings User).",
-      "tags": [
-        "Health",
-        "Cloud"
+        "LAN",
+        "Monitoring",
+        "Tools & Utilities"
       ]
     }
   ]

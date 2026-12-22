@@ -39,7 +39,7 @@ https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/repository.json
 
 이미 수동으로 설치한 드라이버는 **Package Manager Settings → Match Up**으로 연결하면
 이후 업데이트를 받을 수 있습니다. `lg-thinq/`, `replica-s-pillow/`은 HPM 패키지로
-제공하지 않으며, `awair-omni-local/`은 `Hubitat-AwAir` 패키지로 설치하세요.
+제공하지 않으며, `withings/`는 원본과 이름이 겹쳐 목록에서 빼고 URL 설치만 지원합니다([README](withings/README.md) 참고). `awair-omni-local/`은 `Hubitat-AwAir` 패키지로 설치하세요.
 
 ## 저장소 구조
 
