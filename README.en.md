@@ -40,7 +40,7 @@ https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/repository.json
 
 Drivers you already installed by hand can be linked with **Package Manager Settings →
 Match Up** so they receive updates. `lg-thinq/` and `replica-s-pillow/` are not offered
-as HPM packages; `withings/` is left out of the listing because it shares names with the original and installs by URL only (see its [README](withings/README.en.md)); install `awair-omni-local/` through the `Hubitat-AwAir` package.
+as HPM packages; `withings/` is left out of the listing because it shares names with the original and installs by URL only (see its [README](withings/README.en.md)); the `navien-mate/` bridge mode is also left out and installs via **Install → From a URL** with `https://raw.githubusercontent.com/kwon2288/hubitat-driver/main/navien-mate/bridge-mode/packageManifest.json`; install `awair-omni-local/` through the `Hubitat-AwAir` package.
 
 ## Repository structure
 
