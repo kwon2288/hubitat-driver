@@ -36,16 +36,28 @@ An unsigned manifest pairs normally and is still granted **every** permission li
 
 ### Trade-off
 
-The permissions that only the signed block carried are gone. In practice that means `WRITE_SETTINGS`.
+The permissions that only the signed block carried are gone. Two confirmed consequences:
 
-- **Lost** — `setPicture()` *changing* backlight / brightness / contrast / colour returns
-  `401 insufficient permissions`. Adding `WRITE_SETTINGS` to `permissions` does not help; it is only
-  granted against a signature.
-- **Kept** — *reading* those values, and everything else: power, volume, mute, sound output,
-  input/app switching, channels, screen on/off, screen saver, screenshots, TTS, toast notifications
-  and the remote buttons.
+**1. `READ_UPDATE_INFO` — firmware version lookup**
 
-Changing the picture *mode* (`pictureMode`) does not need `WRITE_SETTINGS` and still works.
+`ssap://com.webos.service.update/getCurrentSWInformation` is refused with
+`401 insufficient permissions`. Upstream calls it from `refresh()`, so **every refresh — which
+includes every preference save — logged a 401 error.** This fork no longer sends that request. It
+only populated the `fwVersion` data value, and the same information already arrives as
+`platformVersion` from `config/getConfigs`, so nothing is lost.
+
+**2. `WRITE_SETTINGS` — changing picture values**
+
+`setPicture()` *changing* backlight / brightness / contrast / colour returns
+`401 insufficient permissions`. Adding `WRITE_SETTINGS` to the `permissions` array does not help —
+it is only granted against a signature. Reading still works, so `pictureBacklight` and friends
+still populate.
+
+**Kept** — everything else: power, volume, mute, sound output, input/app switching, channels,
+screen on/off, screen saver, screenshots, TTS, toast notifications and the remote buttons.
+
+> Whether changing the picture *mode* (`pictureMode`) also trips `WRITE_SETTINGS` has not been
+> tested yet.
 
 ## Verified on
 
@@ -125,4 +137,5 @@ their Type and break child-device creation
 ## Changelog
 
 - **2026-12-26** — Forked from upstream v1.8.3. Removed `signatures`/`signed` from the pairing
-  manifest; re-pointed `importUrl` at this repository
+  manifest; re-pointed `importUrl` at this repository; dropped the `getCurrentSWInformation`
+  call from `refresh()`, which logged a 401 on every refresh once `READ_UPDATE_INFO` was lost

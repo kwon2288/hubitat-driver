@@ -24,6 +24,10 @@
  * everything else: power, volume, sound output, inputs/apps, channels, notifications,
  * screen on/off, screenshots and the remote buttons.
  *
+ * READ_UPDATE_INFO went the same way, so ssap://com.webos.service.update/
+ * getCurrentSWInformation is no longer requested in refresh() -- it only populated the
+ * fwVersion data value, which platformVersion already covers.
+ *
  * Verified on LG OLED65C2SNC, webOS 11.2.0 (deviceOSVersion 4.1.0) on 2026-12-26.
  */
 import groovy.json.JsonBuilder
@@ -234,7 +238,12 @@ void refresh() {
     utils_sendMessage([type:'request', uri:'ssap://tv/getCurrentChannel'])
 
     // These values rarely change, so we only request them on demand
-    utils_sendMessage([type:'request', uri:'ssap://com.webos.service.update/getCurrentSWInformation'])
+    // NOTE (local patch): getCurrentSWInformation is not requested. It needs
+    // READ_UPDATE_INFO, which this fork lost along with the signed manifest block, so it
+    // answers "401 insufficient permissions" on every refresh. The firmware version is
+    // already published as the platformVersion data value from config/getConfigs below,
+    // so nothing is lost. The sw_type response handler is left in place but is now dead.
+    //utils_sendMessage([type:'request', uri:'ssap://com.webos.service.update/getCurrentSWInformation'])
     utils_sendMessage([type:'request', uri:'ssap://settings/getSystemSettings', payload:[category:'network', keys: ['deviceName']]])
     utils_sendMessage([type:'request', uri:'ssap://config/getConfigs', payload:[configNames:['tv.nyx.*']]])
     utils_sendMessage([type:'request', uri:'ssap://com.webos.service.connectionmanager/getinfo'])

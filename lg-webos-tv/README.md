@@ -33,14 +33,25 @@ LG가 `com.lge.test` 서명 인증서(`test-signing-cert`)를 펌웨어 차원�
 
 ### 대가
 
-`signed` 블록에만 들어 있던 권한은 사라집니다. 실질적인 영향은 `WRITE_SETTINGS` 하나입니다.
+`signed` 블록에만 들어 있던 권한은 사라집니다. 확인된 영향은 두 가지입니다.
 
-- **안 되는 것** — `setPicture()`로 백라이트·밝기·명암·색농도 **변경** → `401 insufficient permissions`
-  (`permissions`에 `WRITE_SETTINGS`를 넣어도 안 됩니다. 서명이 있어야 받는 권한입니다)
-- **되는 것** — 위 값들 **읽기**, 그리고 나머지 전부: 전원, 볼륨, 음소거, 사운드 출력, 입력/앱 전환,
-  채널, 화면 On/Off, 스크린세이버, 화면 캡처, TTS, 토스트 알림, 리모컨 버튼
+**1. `READ_UPDATE_INFO` — 펌웨어 버전 조회**
 
-화질 모드 변경(`pictureMode`)은 `WRITE_SETTINGS`가 아니라 영향받지 않습니다.
+`ssap://com.webos.service.update/getCurrentSWInformation`이 `401 insufficient permissions`로 거부됩니다.
+원본은 이걸 `refresh()`에서 매번 호출하기 때문에, **새로고침할 때마다(=설정을 저장할 때마다) 로그에 401 에러가 찍혔습니다.**
+이 포크는 해당 요청을 아예 보내지 않습니다. `fwVersion` 데이터값 하나만 채우던 호출이고,
+같은 정보가 `config/getConfigs`에서 오는 `platformVersion`에 이미 들어 있어서 잃는 게 없습니다.
+
+**2. `WRITE_SETTINGS` — 화질값 변경**
+
+`setPicture()`로 백라이트·밝기·명암·색농도를 **변경**하면 `401 insufficient permissions`가 납니다.
+`permissions` 배열에 `WRITE_SETTINGS`를 추가해도 소용없습니다 — 서명이 있어야 부여되는 권한입니다.
+읽기는 정상이라 `pictureBacklight` 등 속성값은 그대로 올라옵니다.
+
+**되는 것** — 그 외 전부: 전원, 볼륨, 음소거, 사운드 출력, 입력/앱 전환, 채널, 화면 On/Off,
+스크린세이버, 화면 캡처, TTS, 토스트 알림, 리모컨 버튼.
+
+> 화질 **모드**(`pictureMode`) 변경이 `WRITE_SETTINGS`에 걸리는지는 아직 확인하지 않았습니다.
 
 ## 검증 환경
 
@@ -116,4 +127,5 @@ LG OLED65C2SNC / webOS 11.2.0 (`deviceOSVersion` 4.1.0) — 2026-12-26
 ## 변경 이력
 
 - **2026-12-26** — 원본 v1.8.3 기준 포크. 페어링 manifest에서 `signatures`/`signed` 제거,
-  `importUrl`을 이 저장소로 변경
+  `importUrl`을 이 저장소로 변경. `refresh()`에서 `getCurrentSWInformation` 호출 제거
+  (`READ_UPDATE_INFO` 권한 상실로 매 새로고침마다 401 에러가 찍히던 문제)
